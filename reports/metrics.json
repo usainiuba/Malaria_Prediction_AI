@@ -1,0 +1,195 @@
+{
+  "created_at": "2026-12-04T10:58:18",
+  "seed": 42,
+  "tuned": false,
+  "split": {
+    "train": 6413,
+    "validation": 2117,
+    "test": 2125,
+    "method": "StratifiedGroupKFold by survey cluster"
+  },
+  "class_counts": {
+    "negative": 8390,
+    "positive": 2265
+  },
+  "models": [
+    {
+      "name": "Logistic Regression",
+      "val": {
+        "threshold": 0.38589639782305085,
+        "accuracy": 0.5545583372697213,
+        "precision": 0.2947976878612717,
+        "recall": 0.8004484304932735,
+        "specificity": 0.4889287851585877,
+        "f1": 0.43089921544960774,
+        "false_negative_rate": 0.19955156950672645,
+        "roc_auc": 0.7157075460305448,
+        "pr_auc": 0.38405601424999003,
+        "brier": 0.20806192868314363,
+        "confusion": {
+          "tn": 817,
+          "fp": 854,
+          "fn": 89,
+          "tp": 357
+        },
+        "n": 2117,
+        "n_positive": 446
+      },
+      "params": {},
+      "selected": true
+    },
+    {
+      "name": "Decision Tree",
+      "val": {
+        "threshold": 0.43685377670617104,
+        "accuracy": 0.48086915446386397,
+        "precision": 0.2692579505300353,
+        "recall": 0.8542600896860987,
+        "specificity": 0.3812088569718731,
+        "f1": 0.40945728103170337,
+        "false_negative_rate": 0.14573991031390135,
+        "roc_auc": 0.6719459897539939,
+        "pr_auc": 0.31338485881222017,
+        "brier": 0.22327825965586526,
+        "confusion": {
+          "tn": 637,
+          "fp": 1034,
+          "fn": 65,
+          "tp": 381
+        },
+        "n": 2117,
+        "n_positive": 446
+      },
+      "params": {},
+      "selected": false
+    },
+    {
+      "name": "Random Forest",
+      "val": {
+        "threshold": 0.4048728576032321,
+        "accuracy": 0.5531412376003779,
+        "precision": 0.2940691927512356,
+        "recall": 0.8004484304932735,
+        "specificity": 0.48713345302214245,
+        "f1": 0.43012048192771085,
+        "false_negative_rate": 0.19955156950672645,
+        "roc_auc": 0.7007276596544053,
+        "pr_auc": 0.36380570130693995,
+        "brier": 0.20470347375413003,
+        "confusion": {
+          "tn": 814,
+          "fp": 857,
+          "fn": 89,
+          "tp": 357
+        },
+        "n": 2117,
+        "n_positive": 446
+      },
+      "params": {},
+      "selected": false
+    },
+    {
+      "name": "Gradient Boosting",
+      "val": {
+        "threshold": 0.4014778165076811,
+        "accuracy": 0.5318847425602268,
+        "precision": 0.2835583796664019,
+        "recall": 0.8004484304932735,
+        "specificity": 0.46020347097546377,
+        "f1": 0.4187683284457478,
+        "false_negative_rate": 0.19955156950672645,
+        "roc_auc": 0.6991450032605808,
+        "pr_auc": 0.35899658641888155,
+        "brier": 0.20934863897698747,
+        "confusion": {
+          "tn": 769,
+          "fp": 902,
+          "fn": 89,
+          "tp": 357
+        },
+        "n": 2117,
+        "n_positive": 446
+      },
+      "params": {},
+      "selected": false
+    }
+  ],
+  "best_model": "Logistic Regression",
+  "target_recall": 0.8,
+  "threshold": 0.38589639782305085,
+  "test": {
+    "threshold": 0.38589639782305085,
+    "accuracy": 0.508235294117647,
+    "precision": 0.2896600566572238,
+    "recall": 0.9068736141906873,
+    "specificity": 0.4008363201911589,
+    "f1": 0.43907675791733763,
+    "false_negative_rate": 0.09312638580931264,
+    "roc_auc": 0.7282197797540048,
+    "pr_auc": 0.3644780213266807,
+    "brier": 0.23043448782310594,
+    "confusion": {
+      "tn": 671,
+      "fp": 1003,
+      "fn": 42,
+      "tp": 409
+    },
+    "n": 2125,
+    "n_positive": 451
+  },
+  "baseline": {
+    "majority_class_accuracy": 0.7877647058823529,
+    "predict_all_positive": {
+      "recall": 1.0,
+      "precision": 0.21223529411764705
+    }
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\n    Negative       0.94      0.40      0.56      1674\n    Positive       0.29      0.91      0.44       451\n\n    accuracy                           0.51      2125\n   macro avg       0.62      0.65      0.50      2125\nweighted avg       0.80      0.51      0.54      2125\n",
+  "feature_importance": [
+    {
+      "feature": "wealth",
+      "label": "Household wealth quintile",
+      "importance": 0.08696882276740656,
+      "std": 0.015380661346132918
+    },
+    {
+      "feature": "region",
+      "label": "State / region",
+      "importance": 0.06762630236273035,
+      "std": 0.010099918208812644
+    },
+    {
+      "feature": "age_months",
+      "label": "Child's age (months)",
+      "importance": 0.03821893204269281,
+      "std": 0.004309861402418601
+    },
+    {
+      "feature": "residence",
+      "label": "Place of residence",
+      "importance": 0.008817124828139778,
+      "std": 0.004098979021331961
+    },
+    {
+      "feature": "fever",
+      "label": "Fever in the last 2 weeks",
+      "importance": 0.006490620869063013,
+      "std": 0.002214147163879388
+    },
+    {
+      "feature": "net_use",
+      "label": "Mosquito net use last night",
+      "importance": 0.0009228794633987514,
+      "std": 0.0013255376379242307
+    },
+    {
+      "feature": "sex",
+      "label": "Sex of child",
+      "importance": 7.404228489986675e-05,
+      "std": 8.850266810653914e-05
+    }
+  ],
+  "weak_model": false,
+  "weak_auc_cutoff": 0.65,
+  "uses_survey_weights": false
+}

@@ -1,0 +1,5 @@
+dataset/raw
+dataset/processed
+.git
+__pycache__
+tests

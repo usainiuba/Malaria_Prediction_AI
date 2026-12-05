@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Risk check{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow">
+    <h1 class="page-title">Child malaria risk check</h1>
+    <p class="lead small-lead">Answer the questions below. The form contains exactly the features the trained model uses, in the same order.</p>
+
+    {% if not model_ready %}
+      <div class="notice warn" role="alert">
+        <strong>The model is not available.</strong> {{ model_error }}
+      </div>
+    {% else %}
+      {% if weak_model %}
+      <div class="notice danger" role="alert">
+        <strong>Weak model.</strong> On the held-out test data this model scored a ROC-AUC of {{ "%.2f"|format(model_cfg.test_roc_auc) }}, close to random guessing (0.50). Treat any output as meaningless for real decisions.
+      </div>
+      {% endif %}
+
+      <div class="card form-card">
+        <form id="riskForm" novalidate>
+          <div class="form-grid">
+            {% for f in features %}
+            <div class="field">
+              <label for="f_{{ f.name }}">{{ f.label }}</label>
+              {% if f.type == "numeric" %}
+                <input id="f_{{ f.name }}" name="{{ f.name }}" type="number" inputmode="decimal"
+                       min="{{ f.min }}" max="{{ f.max }}" step="{{ f.step }}" required
+                       aria-describedby="h_{{ f.name }} e_{{ f.name }}">
+              {% else %}
+                <select id="f_{{ f.name }}" name="{{ f.name }}" required aria-describedby="h_{{ f.name }} e_{{ f.name }}">
+                  <option value="">Select…</option>
+                  {% for o in f.options %}<option value="{{ o }}">{{ o|capitalize }}</option>{% endfor %}
+                </select>
+              {% endif %}
+              <p class="hint" id="h_{{ f.name }}">
+                {% if f.type == "numeric" %}Allowed range: {{ "%g"|format(f.min) }} to {{ "%g"|format(f.max) }}. {% endif %}{{ f.help }}
+              </p>
+              <p class="err" id="e_{{ f.name }}" role="alert"></p>
+            </div>
+            {% endfor %}
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="submitBtn">
+              <span class="spinner" aria-hidden="true"></span><span class="label">Estimate risk score</span>
+            </button>
+            <button type="reset" class="btn ghost" id="resetBtn">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="result" class="result card" hidden aria-live="polite" tabindex="-1">
+        <p class="eyebrow" id="resHeadlineTop">Result</p>
+        <h2 id="resHeadline"></h2>
+        <div class="meter" aria-hidden="true"><div class="meter-bar" id="meterBar"></div><div class="meter-thr" id="meterThr"></div></div>
+        <p class="small muted" id="resScore"></p>
+        <p id="resMessage"></p>
+        <p class="notice danger" id="resDanger"></p>
+        <p class="small muted" id="resModel"></p>
+      </div>
+
+      <details class="card faq">
+        <summary>How to read the score</summary>
+        <p>The score is the model's output between 0 and 100. It is <strong>not</strong> the probability that the child has malaria: the model was trained to prioritise catching cases, which inflates scores. "Higher" means the score is above the threshold the model chose to catch most malaria cases in validation data.</p>
+        <p>Never start or stop medicine because of this result. Only a rapid diagnostic test or microscopy can confirm malaria.</p>
+      </details>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>window.MODEL_THRESHOLD = {{ (model_cfg.threshold if model_cfg else 0)|tojson }};</script>
+{% endblock %}

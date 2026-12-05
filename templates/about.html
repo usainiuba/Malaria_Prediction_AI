@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow prose">
+    <h1 class="page-title">About this project</h1>
+    <p>MalariaScan AI is a student/portfolio project that shows an end-to-end, reproducible machine-learning workflow on real public-health data: data preparation, model comparison, safety-oriented evaluation and a web interface. It is a <strong>prototype for education and research</strong>, not a medical device.</p>
+
+    <h2>The data</h2>
+    <p>The model is trained on <strong>{{ survey_name }}</strong>{% if summary %} - {{ "{:,}".format(summary.rows) }} children aged 6-59 months with a laboratory result ({{ summary.target }}){% endif %}. The survey data are produced by the national survey programme and distributed by the DHS Program; they are available to registered users and are <strong>not</strong> redistributed in this repository.</p>
+    <p>The outcome being predicted is the laboratory result for malaria parasites in a child's blood. The inputs are simple answers (age, sex, recent fever, place of residence, household wealth, mosquito-net use). No blood values are required.</p>
+
+    <h2>How the model is built</h2>
+    <ul>
+      <li>Children are split into train / validation / test sets, stratified by outcome and grouped by survey cluster, so neighbours do not leak between sets.</li>
+      <li>Logistic regression, decision tree, random forest and gradient boosting are compared on validation data.</li>
+      <li>Class imbalance is handled with class weights. The decision threshold is chosen to reach a target recall, because missed malaria cases are the costly error.</li>
+      <li>The test set is used once, at the end. The <a href="{{ url_for('dashboard') }}">dashboard</a> shows the results.</li>
+    </ul>
+
+    <h2>Limitations you should know</h2>
+    <ul>
+      <li><strong>Not a diagnosis.</strong> Only an RDT or microscopy, interpreted by a qualified health worker, can confirm malaria. A low score never rules malaria out.</li>
+      <li><strong>Treatment.</strong> Do not start, stop or change any medicine based on this tool.</li>
+      <li><strong>Population.</strong> The model reflects one survey, one year and children under five. It has <em>not</em> been validated on other years, countries, adults or hospital patients and may not generalise.</li>
+      <li><strong>Limited signal.</strong> Symptoms and household information separate malaria from non-malaria only modestly. Check the ROC-AUC on the dashboard.</li>
+      <li><strong>Scores are not probabilities.</strong> Class weighting inflates them. Survey weights are not used for the headline metrics.</li>
+      <li><strong>Privacy.</strong> Answers are processed in memory to compute the score and are not stored.</li>
+    </ul>
+
+    <h2>Emergency signs</h2>
+    <p>Take a child to a health facility immediately for convulsions, inability to drink or breastfeed, repeated vomiting, unusual sleepiness, or difficulty breathing - regardless of any score.</p>
+
+    <h2>Technology</h2>
+    <p>Python, pandas, scikit-learn, Flask, Chart.js, plain HTML/CSS/JavaScript. Source code and instructions are in the project README.</p>
+  </div>
+</section>
+{% endblock %}

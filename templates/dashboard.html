@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+{% set s = data.summary %}{% set m = data.metrics %}
+<section class="section">
+  <div class="wrap">
+    <h1 class="page-title">Dataset &amp; model dashboard</h1>
+    <p class="lead small-lead">Every number here is read from files written by <code>prepare_data.py</code> and <code>train_model.py</code>. Nothing is typed in by hand.</p>
+
+    {% if not s and not m %}
+      <div class="notice warn"><strong>No results yet.</strong> Run <code>python prepare_data.py</code> and <code>python train_model.py</code>, then refresh this page.</div>
+    {% endif %}
+
+    {% if m and m.weak_model %}
+      <div class="notice danger" role="alert"><strong>Weak model.</strong> Test ROC-AUC is {{ "%.3f"|format(m.test.roc_auc) }} (cut-off for "weak": {{ m.weak_auc_cutoff }}; random guessing = 0.5). The model is only marginally better than chance and should not be relied on.</div>
+    {% endif %}
+
+    {% if s %}
+    <h2 class="section-title left">Dataset</h2>
+    <div class="grid four">
+      <div class="card kpi"><span>Children</span><b>{{ "{:,}".format(s.rows) }}</b></div>
+      <div class="card kpi"><span>Survey clusters</span><b>{{ "{:,}".format(s.clusters) }}</b></div>
+      <div class="card kpi"><span>Positive ({{ s.target }})</span><b>{{ "{:,}".format(s.positive) }}</b></div>
+      <div class="card kpi"><span>Positive rate</span><b>{{ "%.1f"|format(s.positive_rate * 100) }}%</b></div>
+    </div>
+    <p class="small muted">Source: {{ s.survey_name }} · files: {{ s.files|join(", ") }}</p>
+
+    <div class="grid two">
+      <div class="card"><h3>Class distribution</h3><div class="chart-box"><canvas id="chClass" aria-label="Class distribution bar chart" role="img"></canvas></div></div>
+      <div class="card"><h3>Missing values (% per feature)</h3><div class="chart-box"><canvas id="chMissing" aria-label="Missing values chart" role="img"></canvas></div></div>
+    </div>
+
+    {% if s.rate_by_group %}
+    <h3 class="sub">Positive rate by group <span class="muted small">(groups with at least 30 children)</span></h3>
+    <div class="grid two" id="groupCharts"></div>
+    {% endif %}
+    {% endif %}
+
+    {% if m %}
+    <h2 class="section-title left">Model evaluation</h2>
+    <p class="muted small">Trained {{ m.created_at }} · seed {{ m.seed }} · split {{ m.split.train }} / {{ m.split.validation }} / {{ m.split.test }} (train / validation / test), grouped by cluster · hyper-parameter search: {{ "yes" if m.tuned else "no" }}</p>
+
+    <div class="grid four">
+      <div class="card kpi"><span>ROC-AUC (test)</span><b>{{ "%.3f"|format(m.test.roc_auc) }}</b></div>
+      <div class="card kpi"><span>Recall / sensitivity</span><b>{{ "%.1f"|format(m.test.recall * 100) }}%</b></div>
+      <div class="card kpi"><span>Precision</span><b>{{ "%.1f"|format(m.test.precision * 100) }}%</b></div>
+      <div class="card kpi"><span>Specificity</span><b>{{ "%.1f"|format(m.test.specificity * 100) }}%</b></div>
+      <div class="card kpi"><span>F1-score</span><b>{{ "%.3f"|format(m.test.f1) }}</b></div>
+      <div class="card kpi"><span>Accuracy</span><b>{{ "%.1f"|format(m.test.accuracy * 100) }}%</b></div>
+      <div class="card kpi"><span>PR-AUC</span><b>{{ "%.3f"|format(m.test.pr_auc) }}</b></div>
+      <div class="card kpi danger-kpi"><span>Missed cases (false negatives)</span><b>{{ m.test.confusion.fn }} of {{ m.test.confusion.fn + m.test.confusion.tp }}</b></div>
+    </div>
+    <p class="notice">Accuracy alone is misleading: a model that always answers "negative" would score {{ "%.1f"|format(m.baseline.majority_class_accuracy * 100) }}% accuracy while finding no malaria at all. Judge the model by ROC-AUC and, above all, recall. The threshold ({{ "%.3f"|format(m.threshold) }}) was chosen on validation data to reach {{ "%.0f"|format(m.target_recall * 100) }}% recall; test recall can differ.</p>
+
+    <div class="grid two">
+      <div class="card">
+        <h3>Model comparison <span class="muted small">(validation ROC-AUC)</span></h3>
+        <div class="chart-box"><canvas id="chModels" aria-label="Model comparison chart" role="img"></canvas></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model</th><th>ROC-AUC</th><th>PR-AUC</th><th>Recall</th><th>Precision</th></tr></thead>
+            <tbody>
+            {% for d in m.models %}
+              <tr{% if d.selected %} class="sel"{% endif %}><td>{{ d.name }}{% if d.selected %} ✓{% endif %}</td>
+                <td>{{ "%.3f"|format(d.val.roc_auc) }}</td><td>{{ "%.3f"|format(d.val.pr_auc) }}</td>
+                <td>{{ "%.3f"|format(d.val.recall) }}</td><td>{{ "%.3f"|format(d.val.precision) }}</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Confusion matrix <span class="muted small">(test set, {{ m.best_model }})</span></h3>
+        {% set c = m.test.confusion %}
+        <div class="cm" role="table" aria-label="Confusion matrix">
+          <div></div><div class="cm-h">Predicted negative</div><div class="cm-h">Predicted positive</div>
+          <div class="cm-h">Actually negative</div><div class="cm-c ok"><b>{{ c.tn }}</b><span>true negatives</span></div><div class="cm-c bad2"><b>{{ c.fp }}</b><span>false alarms</span></div>
+          <div class="cm-h">Actually positive</div><div class="cm-c bad"><b>{{ c.fn }}</b><span>missed cases</span></div><div class="cm-c ok"><b>{{ c.tp }}</b><span>true positives</span></div>
+        </div>
+        <details class="faq"><summary>Classification report</summary><pre>{{ m.classification_report }}</pre></details>
+      </div>
+    </div>
+
+    <div class="grid two">
+      <div class="card"><h3>ROC curve</h3><div class="figure"><img src="{{ url_for('visualization', filename='roc_curve.png') }}" alt="ROC curve on the test set" loading="lazy"></div></div>
+      <div class="card"><h3>Precision-recall curve</h3><div class="figure"><img src="{{ url_for('visualization', filename='pr_curve.png') }}" alt="Precision-recall curve on the test set" loading="lazy"></div></div>
+    </div>
+
+    <div class="card">
+      <h3>Feature importance <span class="muted small">(permutation, test set: drop in ROC-AUC when a feature is shuffled)</span></h3>
+      <div class="chart-box tall"><canvas id="chImportance" aria-label="Feature importance chart" role="img"></canvas></div>
+      <p class="muted small">Importance describes what the model relies on, not what causes malaria. Values near zero mean the feature adds little.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+<script id="dash-data" type="application/json">{{ data|tojson }}</script>
+{% endblock %}
+{% block scripts %}
+{% if data.summary or data.metrics %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endif %}
+{% endblock %}

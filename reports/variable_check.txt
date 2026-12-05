@@ -1,0 +1,14 @@
+Variable check - PR file NGPR81FL.DTA
+  ok       age_months   -> hc1  (child's age in months)
+  ok       cluster      -> hv001  (cluster number)
+  ok       household    -> hv002  (household number)
+  ok       line         -> hvidx  (line number)
+  ok       microscopy   -> hml32  (final result of malaria from blood smear test)
+  ok       net_use      -> hml12  (type of mosquito bed net(s) person slept under last night)
+  ok       region       -> hv024  (region)
+  ok       residence    -> hv025  (type of place of residence)
+  ok       sex          -> hv104  (sex of household member)
+  ok       wealth       -> hv270  (wealth index combined)
+  ok       weight       -> hv005  (household sample weight (6 decimals))
+Target labels: positive='positive', negative='negative'
+KR merge: fever found for 85.2% of children

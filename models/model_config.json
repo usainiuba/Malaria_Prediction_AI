@@ -1,0 +1,128 @@
+{
+  "created_at": "2026-12-04T10:58:18",
+  "sklearn_version": "1.9.1",
+  "country": "Nigeria",
+  "survey_name": "Nigeria Malaria Indicator Survey 2021 (DHS Program)",
+  "target": {
+    "name": "malaria_positive",
+    "source": "microscopy"
+  },
+  "features": [
+    {
+      "name": "age_months",
+      "type": "numeric",
+      "label": "Child's age (months)",
+      "help": "The survey tested children aged 6 to 59 months only.",
+      "min": 6.0,
+      "max": 59.0,
+      "step": 1
+    },
+    {
+      "name": "sex",
+      "type": "categorical",
+      "label": "Sex of child",
+      "help": "",
+      "options": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "name": "fever",
+      "type": "categorical",
+      "label": "Fever in the last 2 weeks",
+      "help": "Did the child have a fever at any time in the last two weeks?",
+      "options": [
+        "no",
+        "yes",
+        "don't know"
+      ]
+    },
+    {
+      "name": "residence",
+      "type": "categorical",
+      "label": "Place of residence",
+      "help": "",
+      "options": [
+        "urban",
+        "rural"
+      ]
+    },
+    {
+      "name": "region",
+      "type": "categorical",
+      "label": "State / region",
+      "help": "",
+      "options": [
+        "sokoto",
+        "zamfara",
+        "katsina",
+        "jigawa",
+        "yobe",
+        "borno",
+        "adamawa",
+        "gombe",
+        "bauchi",
+        "kano",
+        "kaduna",
+        "kebbi",
+        "niger",
+        "fct",
+        "nasarawa",
+        "plateau",
+        "taraba",
+        "benue",
+        "kogi",
+        "kwara",
+        "oyo",
+        "osun",
+        "ekiti",
+        "ondo",
+        "edo",
+        "anambra",
+        "enugu",
+        "ebonyi",
+        "cross river",
+        "akwa ibom",
+        "abia",
+        "imo",
+        "rivers",
+        "bayelsa",
+        "delta",
+        "lagos",
+        "ogun"
+      ]
+    },
+    {
+      "name": "wealth",
+      "type": "categorical",
+      "label": "Household wealth quintile",
+      "help": "Wealth group of the household (poorest to richest).",
+      "options": [
+        "poorest",
+        "poorer",
+        "middle",
+        "richer",
+        "richest"
+      ]
+    },
+    {
+      "name": "net_use",
+      "type": "categorical",
+      "label": "Mosquito net use last night",
+      "help": "What type of mosquito net, if any, did the child sleep under last night?",
+      "options": [
+        "did not sleep under a net",
+        "only treated (itn) nets",
+        "only untreated nets"
+      ]
+    }
+  ],
+  "best_model": "Logistic Regression",
+  "threshold": 0.38589639782305085,
+  "target_recall": 0.8,
+  "weak_model": false,
+  "test_roc_auc": 0.7282197797540048,
+  "test_recall": 0.9068736141906873,
+  "training_rows": 10655
+}

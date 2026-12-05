@@ -1,0 +1,319 @@
+{
+  "country": "Nigeria",
+  "survey_name": "Nigeria Malaria Indicator Survey 2021 (DHS Program)",
+  "files": [
+    "NGPR81FL.DTA",
+    "NGKR81FL.DTA"
+  ],
+  "target": "microscopy",
+  "rows": 10655,
+  "clusters": 567,
+  "positive": 2265,
+  "negative": 8390,
+  "positive_rate": 0.21257625527921165,
+  "missing_percent": {
+    "age_months": 0.0,
+    "sex": 0.0,
+    "fever": 14.84,
+    "residence": 0.0,
+    "region": 0.0,
+    "wealth": 0.0,
+    "net_use": 0.0
+  },
+  "numeric": {
+    "age_months": {
+      "mean": 34.19,
+      "std": 15.66,
+      "min": 6.0,
+      "50%": 36.0,
+      "max": 59.0
+    }
+  },
+  "rate_by_group": {
+    "sex": {
+      "label": "Sex of child",
+      "groups": [
+        {
+          "name": "female",
+          "rate": 0.2133076181292189,
+          "n": 5185
+        },
+        {
+          "name": "male",
+          "rate": 0.21188299817184644,
+          "n": 5470
+        }
+      ]
+    },
+    "fever": {
+      "label": "Fever in the last 2 weeks",
+      "groups": [
+        {
+          "name": "no",
+          "rate": 0.17776998597475455,
+          "n": 5704
+        },
+        {
+          "name": "yes",
+          "rate": 0.2514200298953662,
+          "n": 3345
+        }
+      ]
+    },
+    "residence": {
+      "label": "Place of residence",
+      "groups": [
+        {
+          "name": "rural",
+          "rate": 0.2525479814692257,
+          "n": 7555
+        },
+        {
+          "name": "urban",
+          "rate": 0.11516129032258064,
+          "n": 3100
+        }
+      ]
+    },
+    "region": {
+      "label": "State / region",
+      "groups": [
+        {
+          "name": "abia",
+          "rate": 0.15584415584415584,
+          "n": 231
+        },
+        {
+          "name": "adamawa",
+          "rate": 0.10344827586206896,
+          "n": 261
+        },
+        {
+          "name": "akwa ibom",
+          "rate": 0.27741935483870966,
+          "n": 155
+        },
+        {
+          "name": "anambra",
+          "rate": 0.05154639175257732,
+          "n": 194
+        },
+        {
+          "name": "bauchi",
+          "rate": 0.29086538461538464,
+          "n": 416
+        },
+        {
+          "name": "bayelsa",
+          "rate": 0.18775510204081633,
+          "n": 245
+        },
+        {
+          "name": "benue",
+          "rate": 0.15772870662460567,
+          "n": 317
+        },
+        {
+          "name": "borno",
+          "rate": 0.0728862973760933,
+          "n": 343
+        },
+        {
+          "name": "cross river",
+          "rate": 0.22362869198312235,
+          "n": 237
+        },
+        {
+          "name": "delta",
+          "rate": 0.12680115273775217,
+          "n": 347
+        },
+        {
+          "name": "ebonyi",
+          "rate": 0.2292358803986711,
+          "n": 301
+        },
+        {
+          "name": "edo",
+          "rate": 0.26666666666666666,
+          "n": 105
+        },
+        {
+          "name": "ekiti",
+          "rate": 0.16666666666666666,
+          "n": 150
+        },
+        {
+          "name": "enugu",
+          "rate": 0.21973094170403587,
+          "n": 223
+        },
+        {
+          "name": "fct",
+          "rate": 0.16049382716049382,
+          "n": 243
+        },
+        {
+          "name": "gombe",
+          "rate": 0.1891891891891892,
+          "n": 259
+        },
+        {
+          "name": "imo",
+          "rate": 0.14795918367346939,
+          "n": 196
+        },
+        {
+          "name": "jigawa",
+          "rate": 0.28391959798994976,
+          "n": 398
+        },
+        {
+          "name": "kaduna",
+          "rate": 0.1650943396226415,
+          "n": 424
+        },
+        {
+          "name": "kano",
+          "rate": 0.2476007677543186,
+          "n": 521
+        },
+        {
+          "name": "katsina",
+          "rate": 0.28125,
+          "n": 448
+        },
+        {
+          "name": "kebbi",
+          "rate": 0.4253164556962025,
+          "n": 395
+        },
+        {
+          "name": "kogi",
+          "rate": 0.18627450980392157,
+          "n": 204
+        },
+        {
+          "name": "kwara",
+          "rate": 0.06470588235294118,
+          "n": 170
+        },
+        {
+          "name": "lagos",
+          "rate": 0.022222222222222223,
+          "n": 180
+        },
+        {
+          "name": "nasarawa",
+          "rate": 0.1592920353982301,
+          "n": 452
+        },
+        {
+          "name": "niger",
+          "rate": 0.20110192837465565,
+          "n": 363
+        },
+        {
+          "name": "ogun",
+          "rate": 0.27325581395348836,
+          "n": 172
+        },
+        {
+          "name": "ondo",
+          "rate": 0.2843601895734597,
+          "n": 211
+        },
+        {
+          "name": "osun",
+          "rate": 0.17567567567567569,
+          "n": 148
+        },
+        {
+          "name": "oyo",
+          "rate": 0.18994413407821228,
+          "n": 179
+        },
+        {
+          "name": "plateau",
+          "rate": 0.18461538461538463,
+          "n": 325
+        },
+        {
+          "name": "rivers",
+          "rate": 0.07449856733524356,
+          "n": 349
+        },
+        {
+          "name": "sokoto",
+          "rate": 0.3914209115281501,
+          "n": 373
+        },
+        {
+          "name": "taraba",
+          "rate": 0.2268041237113402,
+          "n": 388
+        },
+        {
+          "name": "yobe",
+          "rate": 0.1827956989247312,
+          "n": 372
+        },
+        {
+          "name": "zamfara",
+          "rate": 0.4527777777777778,
+          "n": 360
+        }
+      ]
+    },
+    "wealth": {
+      "label": "Household wealth quintile",
+      "groups": [
+        {
+          "name": "middle",
+          "rate": 0.23839009287925697,
+          "n": 2261
+        },
+        {
+          "name": "poorer",
+          "rate": 0.31018078020932444,
+          "n": 2102
+        },
+        {
+          "name": "poorest",
+          "rate": 0.2933638443935927,
+          "n": 2185
+        },
+        {
+          "name": "richer",
+          "rate": 0.14777420835245525,
+          "n": 2179
+        },
+        {
+          "name": "richest",
+          "rate": 0.057572614107883814,
+          "n": 1928
+        }
+      ]
+    },
+    "net_use": {
+      "label": "Mosquito net use last night",
+      "groups": [
+        {
+          "name": "did not sleep under a net",
+          "rate": 0.2146662488248198,
+          "n": 6382
+        },
+        {
+          "name": "only treated (itn) nets",
+          "rate": 0.21060240963855423,
+          "n": 4150
+        },
+        {
+          "name": "only untreated nets",
+          "rate": 0.17073170731707318,
+          "n": 123
+        }
+      ]
+    }
+  }
+}
