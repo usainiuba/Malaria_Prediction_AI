@@ -114,11 +114,21 @@ Manual checks: submit the form with valid values (you should get a score and adv
 
 ## Model evaluation results
 
-Run `train_model.py`, then paste the contents of `reports/model_evaluation.txt` here. I have deliberately left this empty rather than invent numbers.
+Trained on NMIS 2021 (microscopy result as target): 10,655 children aged 6-59 months, 21.3% positive.
+Four models were compared and **Logistic Regression** was selected on the validation set.
 
-```
-(paste reports/model_evaluation.txt after you train)
-```
+| Test set (2,125 children) | Value |
+|---|---|
+| ROC-AUC | 0.728 |
+| PR-AUC | 0.364 |
+| Recall | 0.907 |
+| Precision | 0.290 |
+| Specificity | 0.401 |
+| F1 | 0.439 |
+| Accuracy | 0.508 |
+
+The model catches most positive children but raises many false alarms: fewer than 1 in 3 flagged children had malaria.
+It is not a substitute for an RDT or microscopy. Full report: `reports/model_evaluation.txt`.
 
 How to read it:
 - **Recall** is the share of truly positive children the model flags. Missed cases (false negatives) are the dangerous error. The decision threshold is picked on the validation set to reach `TARGET_RECALL`; recall on the test set can come out lower.
